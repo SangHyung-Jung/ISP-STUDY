@@ -1,0 +1,23 @@
+name: Validate research atlas
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build static pages
+        run: python3 build.py
+      - name: Validate content, navigation, accessibility references and scripts
+        run: python3 check.py
+      - name: Verify committed pages match the generator
+        run: git diff --exit-code

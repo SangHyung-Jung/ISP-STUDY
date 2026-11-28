@@ -55,7 +55,7 @@ def solution_detail(t):
     if not d:return ''
     stages=''
     for i,s in enumerate(d['stages']):
-        stages+=f'<details class="deep-detail solution-step" data-detail-group="solution" {'open' if i==0 else ""}><summary><span class="detail-kicker">처리 {i+1:02d}</span><span>{e(s["title"])}</span></summary><div class="detail-body">'+labeled([('사용할 입력',s['input']),('어떻게 처리하는가',s['operation']),('어떤 결과가 남는가',s['output']),('이 단계가 필요한 이유',s['why'])])+'</div></details>'
+        stages+=f'<details class="deep-detail solution-step" data-detail-group="solution" {"open" if i==0 else ""}><summary><span class="detail-kicker">처리 {i+1:02d}</span><span>{e(s["title"])}</span></summary><div class="detail-body">'+labeled([('사용할 입력',s['input']),('어떻게 처리하는가',s['operation']),('어떤 결과가 남는가',s['output']),('이 단계가 필요한 이유',s['why'])])+'</div></details>'
     walkthrough=''.join(f'<article class="walk-moment"><div class="step-label">{e(x["moment"])}</div>'+labeled([('관측',x['observation']),('판단',x['decision']),('출력·상태',x['result'])])+'</article>' for x in d['walkthrough'])
     fallback=''.join('<article class="fallback-card">'+labeled([('실패 징후',x['trigger']),('처리 대응',x['response']),('감수하는 손실',x['tradeoff'])])+'</article>' for x in d['fallbacks'])
     checks=''.join('<article class="verification-card">'+labeled([('검증 장면·항목',x['test']),('비교 대상',x['compare']),('통과 판단의 방향',x['pass_condition'])])+'</article>' for x in d['verification'])

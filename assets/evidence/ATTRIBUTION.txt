@@ -1,0 +1,22 @@
+Third-party research figures
+
+1. flickerformer-results.png and flickerformer-failure.png
+Lishen Qu, Shihao Zhou, Jie Liang, Hui Zeng, Lei Zhang, Jufeng Yang. It Takes Two: A Duet of Periodicity and Directionality for Burst Flicker Removal (CVPR2026).
+Source: https://arxiv.org/abs/2603.22794v1 (Fig6 p7; Fig9 p8)
+License verified on arXiv metadata: Creative Commons Attribution4.0 https://creativecommons.org/licenses/by/4.0/
+Changes: extracted figure region from PDF and rasterized at2x; captions outside crop are restated in Korean. No result pixels altered.
+These are authors' research results, not Exynos implementation or product performance. No endorsement implied.
+
+2. deeplens-psf-network.png
+DeepLens contributors, KAUST Visual Computing Center. Source assets/implicit_net.png in https://github.com/vccimaging/DeepLens at commit911bb9d334fce7e20a4407c4506ac683b52ff246.
+License: Apache License2.0 (complete accompanying file DeepLens-LICENSE.txt).
+Image copied unchanged. Explains PSF surrogate modeling; not a measured Exynos IQ result.
+
+No complete research PDFs are distributed. Other figure references in evidence cards are links only.
+
+3. zoomgs-data-factory.png
+Renlong Wu, Zhilu Zhang, Yu Yang, Wangmeng Zuo. Dual-Camera Smooth Zoom on Mobile Phones, ECCV2024.
+Source: https://dualcamerasmoothzoom.github.io/static/images/pipeline.png
+Website explicitly licensed CC BY-SA4.0: https://dualcamerasmoothzoom.github.io/
+License: https://creativecommons.org/licenses/by-sa/4.0/
+Copied unchanged. This image remains CC BY-SA4.0. Shows offline data generation/model training, not real-time mobile3DGS.

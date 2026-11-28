@@ -24,7 +24,15 @@ TOPICS = {
 EXPECTED_PAGES = {name + ".html" for name in TOPICS} | {
     "index.html", "paths.html", "path-a.html", "path-b.html", "path-c.html",
     "compare.html", "sources.html",
+    "report.html", "report-strategy.html", "report-data.html", "report-evidence.html", "report-full.html",
 }
+REPORT_PAPERS_PATH = ROOT / "data/report_papers.json"
+if REPORT_PAPERS_PATH.exists():
+    import re
+    _papers = json.loads(REPORT_PAPERS_PATH.read_text())
+    if isinstance(_papers, dict):
+        _papers = _papers.get("papers", [])
+    EXPECTED_PAGES |= {"paper-" + re.sub("[^a-z0-9-]", "-", str(p["id"]).lower()).strip("-") + ".html" for p in _papers}
 ERRORS: list[str] = []
 
 
@@ -175,7 +183,7 @@ def check_data() -> None:
 def check_pages() -> None:
     files = {p.name: p for p in ROOT.glob("*.html")}
     require(set(files) == EXPECTED_PAGES,
-            f"Expected 17 HTML pages; missing={sorted(EXPECTED_PAGES - files.keys())}, "
+            f"Expected {len(EXPECTED_PAGES)} HTML pages; missing={sorted(EXPECTED_PAGES - files.keys())}, "
             f"unexpected={sorted(files.keys() - EXPECTED_PAGES)}")
     pages = {}
     for name, path in files.items():
@@ -239,16 +247,40 @@ def check_javascript() -> None:
                 f"{script.relative_to(ROOT)}: JavaScript syntax error\n{result.stderr.strip()}")
 
 
+def check_report() -> None:
+    editorial = load_json('data/report_editorial.json')
+    papers = load_json('data/report_papers.json')
+    if not isinstance(editorial, dict) or not isinstance(papers, list):
+        require(False, 'Report data must contain an editorial object and paper array')
+        return
+    require(len(editorial.get('tracks', [])) == 3, 'Report must distinguish two primary tracks and one exploration track')
+    require(len(editorial.get('decisions', [])) == 10, 'Report decisions must account for original ten topics')
+    identifiers = [p.get('id') for p in papers]
+    require(len(set(identifiers)) == len(papers), 'Paper dossier IDs must be unique')
+    for p in papers:
+        ident = p.get('id', 'unknown')
+        for key in ('title', 'venue', 'url', 'method', 'evaluation', 'hardware', 'results', 'our_use', 'verification'):
+            require(bool(p.get(key)), f'Report paper {ident}: missing {key}')
+        require(bool(p.get('limitations') or p.get('limits')), f'Report paper {ident}: missing limits')
+        require(urlsplit(p.get('url','')).scheme == 'https', f'Report paper {ident}: source must be HTTPS')
+        for f in [p.get('figure', {})] + p.get('additional_figures', []):
+            if f.get('path'):
+                require((ROOT / f['path']).is_file(), f'Report figure {ident}: missing local asset')
+                for key in ('source_url', 'license', 'license_url', 'attribution', 'changes', 'alt'):
+                    require(bool(f.get(key)), f'Report figure {ident}: missing reuse metadata {key}')
+
+
 def main() -> int:
     check_data()
     check_pages()
     check_javascript()
+    check_report()
     if ERRORS:
         print(f"FAIL: {len(ERRORS)} issue(s)", file=sys.stderr)
         for error in ERRORS:
             print(f"  - {error}", file=sys.stderr)
         return 1
-    print("PASS: 17 pages, 10 topics, 7 transitions; local links, accessibility "
+    print(f"PASS: {len(EXPECTED_PAGES)} pages, 10 topics, 7 transitions; local links, accessibility "
           "references, figures, source URLs, and JavaScript syntax checked.")
     return 0
 

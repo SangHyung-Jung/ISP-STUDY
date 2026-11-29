@@ -45,15 +45,21 @@ def note(text, warning=False):
 
 
 def nav(active):
-    entries = [('report', '보고 요약'), ('report-proposal', '개발할 기능'), ('report-strategy', '발전 방향'), ('report-data', '개발 준비'), ('report-options', '대안 비교'), ('report-evidence', '연구 근거')]
-    return '<nav class="r-nav" aria-label="보고서 메뉴"><div class="r-nav-inner">' + ''.join(f'<a href="{k}.html"' + (' aria-current="page"' if k == active else '') + f'>{v}</a>' for k, v in entries) + '<a href="isp-strategy-review.pdf" download>보고용 PDF</a><button class="r-print" data-report-print>인쇄</button></div></nav>'
+    entries = [('index','소개'),('report','줌 복원'),('proposal-optics','흐림 복원'),('proposal-hdr','역광 복원'),('proposal-flicker','LED 띠'),('proposal-reflection','반사 제거'),('proposal-flare','빛 번짐'),('proposal-lighting','조명 조정'),('proposal-multicam','다중 카메라'),('proposal-memory','장면 기억'),('proposal-interpolation','중간 영상'),('proposal-aiisp','처리 공동학습'),('proposal-blender','가상촬영 DB'),('report-evidence','연구 근거')]
+    zoom_pages = {'report','report-proposal','report-strategy','report-data','report-options','report-brief'}
+    selected = 'report' if active in zoom_pages else active
+    links = ''.join(f'<a href="{k}.html"' + (' aria-current="page"' if k == selected else '') + f'>{v}</a>' for k,v in entries)
+    sub = ''
+    if active in zoom_pages:
+        sub = '<div class="r-subnav"><span>줌 복원 상세</span>' + ''.join(f'<a href="{k}.html"' + (' aria-current="page"' if k == active else '') + f'>{v}</a>' for k,v in [('report','제안 요약'),('report-proposal','개발 내용'),('report-strategy','발전 방향'),('report-data','개발 준비')]) + '<a href="isp-strategy-review.pdf" download>줌 보고용 PDF</a></div>'
+    return '<nav class="r-nav" aria-label="개발 주제"><div class="r-nav-inner p-tabs">'+links+'</div>'+sub+'</nav>'
 
 
 def page(root, name, title, deck, sections, active=None, metadata='2026.11.29 · 공개 연구·현재 개발 조건 검토'):
     outline = '<aside class="r-aside"><nav aria-label="이 페이지 목차"><strong>이 페이지에서</strong>' + ''.join(f'<a href="#{E(i)}">{E(t)}</a>' for i, t, _ in sections) + '</nav></aside>'
     body = ''.join(section(i, t, b) for i, t, b in sections)
     display_title = title.removeprefix('Exynos Visual Solution: ')
-    html = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Exynos Visual Solution 기술 전략 검토: 원문 논문, 제품 가설, 실측 DB, 구현 조건과 의사결정 게이트."><meta name="color-scheme" content="light"><title>{E(title)} · ISP Strategy Review</title><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/report.css"><script src="assets/report.js" defer></script></head><body class="report"><a class="r-skip" href="#main">본문으로 이동</a><header class="r-top"><div class="r-top-inner"><a class="r-brand" href="report.html">ISP STRATEGY REVIEW</a><div class="r-edition">개발 방향 제안 · 2026년 11월</div></div></header>{nav(active or name)}<main class="r-main" id="main" tabindex="-1"><header class="r-cover"><p class="r-kicker">Exynos Visual Solution · 신규 개발 제안</p><h1>{E(display_title)}</h1><p class="r-deck">{E(deck)}</p><div class="r-metadata"><span>{E(metadata)}</span><span>제품·투자 승인 전 검토본</span><span>기업 공식 로드맵 아님</span></div></header><div class="r-layout"><div class="r-content">{body}</div>{outline}</div></main><footer class="r-footer"><p>공개 논문과 공식 자료의 결과, 사용자 확인 조건, 본 보고서의 개발 제안을 구분합니다. Exynos에서의 실제 성능·담당 범위·양산 일정은 내부 검증이 필요합니다.</p><a href="report-evidence.html">근거와 검증 범위</a><a href="report-review.html#review">검토 이력</a><a href="report-full.html">근거 포함 전체 자료</a><a href="report-brief.html">보고용 인쇄본</a><a href="library.html">이전 연구 자료</a></footer></body></html>'''
+    html = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Exynos Visual Solution 기술 전략 검토: 원문 논문, 제품 가설, 실측 DB, 구현 조건과 의사결정 게이트."><meta name="color-scheme" content="light"><title>{E(title)} · ISP Strategy Review</title><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/report.css?v=0.5"><script src="assets/report.js?v=0.5" defer></script></head><body class="report"><a class="r-skip" href="#main">본문으로 이동</a><header class="r-top"><div class="r-top-inner"><a class="r-brand" href="index.html">ISP STRATEGY REVIEW</a><div class="r-edition">개발 방향 제안 · 2026년 11월</div></div></header>{nav(active or name)}<main class="r-main" id="main" tabindex="-1"><header class="r-cover"><p class="r-kicker">Exynos Visual Solution · 신규 개발 제안</p><h1>{E(display_title)}</h1><p class="r-deck">{E(deck)}</p><div class="r-metadata"><span>{E(metadata)}</span><span>제품·투자 승인 전 검토본</span><span>기업 공식 로드맵 아님</span></div></header><div class="r-layout"><div class="r-content">{body}</div>{outline}</div></main><footer class="r-footer"><p>공개 논문과 공식 자료의 결과, 사용자 확인 조건, 본 보고서의 개발 제안을 구분합니다. Exynos에서의 실제 성능·담당 범위·양산 일정은 내부 검증이 필요합니다.</p><a href="report-evidence.html">근거와 검증 범위</a><a href="report-review.html#review">검토 이력</a><a href="report-full.html">근거 포함 전체 자료</a><a href="report-brief.html">줌 보고용 인쇄본</a><button class="r-print" data-report-print>이 주제 인쇄</button><a href="library.html">이전 연구 자료</a></footer></body></html>'''
     (root / (name + '.html')).write_text(html)
 
 
@@ -144,6 +150,8 @@ def render_reports(root):
         render_paper(root, p)
     from management import render_management
     render_management(root, editorial, papers)
+    from portfolio import render_portfolio
+    render_portfolio(root, papers)
 
 
 def chart(c, paper):

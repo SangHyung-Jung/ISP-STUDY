@@ -25,11 +25,11 @@ def badge(t):
     return f'<span class="badge {c}">{e(t["kind"])}</span>'
 def link_topic(k,label=None):return f'<a href="{k}.html">{e(label or lookup[k]["title"])}</a>'
 def header(active=''):
-    links=[('report','전략 보고서'),('library','이전 연구 자료'),('paths','발전 경로'),('compare','나란히 비교'),('sources','연구 근거')]
+    links=[('index','개발 주제 소개'),('library','이전 연구 자료'),('paths','발전 경로'),('compare','나란히 비교'),('sources','연구 근거')]
     return '<a class="skip" href="#main">본문으로 이동</a><header class="topbar"><a class="brand" href="library.html"><span class="brand-icon" aria-hidden="true">◈</span> ISP Research Atlas</a><nav aria-label="주요 메뉴">'+''.join(f'<a href="{k}.html" '+('aria-current="page"' if k==active else '')+f'>{v}</a>' for k,v in links)+'<button class="search-trigger" data-search-open aria-label="전체 자료 검색">검색 <kbd>⌘ K</kbd></button></nav></header>'
 def layout(title,body,active='',topic=''):
     document=bool(topic) or title.startswith('Path ')
-    body='<div class="legacy-review-note">이 페이지는 기존 탐색 주제의 상세 자료입니다. 최신 조건과 우선순위는 <a href="report.html">2026.11.29 전략 재검토 보고서</a>에서 확인하세요.</div>'+body
+    body='<div class="legacy-review-note">이 페이지는 기존 탐색 주제의 상세 자료입니다. 최신 주제별 제안은 <a href="index.html">개발 주제 소개</a>에서 확인하세요.</div>'+body
     content=('<article class="reading-main">'+body+'</article><aside class="reading-rail"><nav id="page-outline" aria-label="이 글의 목차"></nav></aside>') if document else body
     mainclass='shell document-layout' if document else 'shell'
     return f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>{e(title)} · ISP Research Atlas</title><meta name="description" content="Exynos Visual Solution 신규 기술 검토: 문제 장면, 동작 원리, Blender DB, 후속 기술 및 연구 근거."><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/editorial.css"><link rel="stylesheet" href="assets/report.css"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><script defer src="assets/data.js"></script><script defer src="assets/app.js"></script><script defer src="assets/editorial.js"></script><noscript><style>.panel[hidden]{{display:block!important}}.tabbar,.controlbar,.reading-controls,.reading-rail,[data-search-open],[data-copy-link],[data-print]{{display:none}}canvas{{display:none}}</style></noscript></head><body data-topic="{topic}" data-page="{e(active)}">{header(active)}<main id="main" tabindex="-1" class="{mainclass}">{content}</main><footer class="site-footer">ISP Research Atlas · 공개 연구를 바탕으로 작성한 기술 검토 노트 · 2026.11.29<br>그림은 설명용 도식입니다. 연구 결과와 개발 제안을 구분해 읽어 주세요.<a href="sources.html">출처와 해석 범위</a></footer></body></html>'''

@@ -2,17 +2,16 @@
 
 모바일 영상 복원과 AI ISP의 발전 방향을 살펴보는 한국어 연구 자료입니다. 개발 제안과 상세 연구 근거를 구분해 제공합니다.
 
-2026년 11월 29일 보고 구조를 전면 재작성했습니다. **동영상 줌 화질 복원**을 우선 추천안으로 설명하고, 카메라별 흐림 복원은 별도 대안으로 구분합니다. 이는 공개 연구와 팀 조건에 따른 추천이며 실측 비교를 완료한 결정은 아닙니다.
+현재 소개 페이지는 **12개 검토 주제**를 제품 기능 후보 7개, 확장 연구 3개, 공통 기반·통합 방향 2개로 나눕니다. 각 주제는 문제 장면 → 개발할 기능 → 우리 팀의 역할 → 발전 경로 → 데이터 준비 → 추진 기준 → 로봇 활용 → 연구 근거 순서로 설명합니다. 모두를 동시에 개발하자는 계획은 아닙니다.
 
-- `index.html`, `report.html`: 무엇을 개발할지, 왜 우리 팀이 해야 하는지, 판단받을 내용
-- `report-proposal.html`: 문제 장면, 동작 원리, 기존 업무와의 차이, 성공 기준
-- `report-strategy.html`: 첫 제품에서 여러 카메라·장면 기억·로봇으로의 발전 근거
-- `report-data.html`: Blender·소량 실측·독립 평가와 개발 준비
-- `report-options.html`: 별도 대안과 보류 후보의 위치
+- `index.html`: 전체 주제 소개·분류·관계와 상단 주제 탭
+- `report.html`: 기존 동영상 줌 화질 복원 제안
+- `report-proposal.html`, `report-strategy.html`, `report-data.html`: 줌 제안의 상세 설명
+- `proposal-*.html`: 나머지 11개 주제의 독립 개발 제안
 - `report-evidence.html`, `paper-*.html`: 연구 근거와 논문 19편 상세
 - `report-engineering.html`, `report-review.html`: 구현 상세와 검토 이력 부록
-- `report-brief.html`, `isp-strategy-review.pdf`: 보고용 본문과 PDF
-- `report-full.html`: 기술 부록·논문까지 포함한 전체 자료
+- `report-brief.html`, `isp-strategy-review.pdf`: 줌 주제의 보고용 본문과 PDF
+- `report-full.html`: 모든 주제·기술 부록·논문까지 포함한 전체 자료
 - `library.html`: 이전 10개 연구 주제 보관 자료
 
 보고서의 실제 논문 그림은 확인된 이용 조건에 따라 출처·저자·라이선스·편집 범위를 표기합니다. 재배포 조건이 확인되지 않은 그림은 원문 해당 페이지에 연결합니다. 원문 수치를 다시 그린 도표, 자체 작성 개념도, 실제 연구 결과 이미지는 구분됩니다. 논문을 읽고 검증한 것과 모델을 재실행한 재현 실험은 다릅니다.
@@ -35,7 +34,7 @@ python3 build.py
 
 - `data/`: 주제별 설명과 발전 경로의 연구 근거
 - `build.py`, `paths_content.py`: 정적 HTML 생성
-- `management.py`, `reports.py`, `data/management_data.json`, `data/report_*.json`: 의사결정 보고서·논문 검증 자료·생성기
+- `portfolio.py`, `data/portfolio.json`, `management.py`, `reports.py`, `data/management_data.json`, `data/report_*.json`: 의사결정 보고서·논문 검증 자료·생성기
 - `assets/`: 스타일과 상호작용
 - `path-a.html`, `path-b.html`, `path-c.html`: 발전 경로별 독립 페이지
 

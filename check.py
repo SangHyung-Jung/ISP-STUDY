@@ -26,6 +26,9 @@ EXPECTED_PAGES = {name + ".html" for name in TOPICS} | {
     "compare.html", "sources.html",
     "library.html", "report-proposal.html", "report-options.html", "report-engineering.html", "report-review.html", "report-brief.html", "report.html", "report-strategy.html", "report-data.html", "report-evidence.html", "report-full.html",
 }
+PORTFOLIO_PATH = ROOT / "data/portfolio.json"
+if PORTFOLIO_PATH.exists():
+    EXPECTED_PAGES |= {'proposal-' + t['id'] + '.html' for t in json.loads(PORTFOLIO_PATH.read_text()) if t['id'] != 'zoom'}
 REPORT_PAPERS_PATH = ROOT / "data/report_papers.json"
 if REPORT_PAPERS_PATH.exists():
     import re
@@ -270,11 +273,34 @@ def check_report() -> None:
                     require(bool(f.get(key)), f'Report figure {ident}: missing reuse metadata {key}')
 
 
+def check_portfolio() -> None:
+    topics = load_json('data/portfolio.json')
+    if not isinstance(topics, list):
+        require(False, 'Portfolio must be an array')
+        return
+    expected = {'zoom','optics','hdr','flicker','reflection','flare','lighting','multicam','memory','interpolation','aiisp','blender'}
+    require({t.get('id') for t in topics} == expected and len(topics) == 12, 'Portfolio must cover the twelve distinct subjects')
+    counts = Counter(t.get('kind') for t in topics)
+    require(counts == {'product':7,'research':3,'foundation':2}, 'Portfolio grouping must match the introduction')
+    paper_ids = {p['id'] for p in load_json('data/report_papers.json')}
+    for t in topics:
+        for key in ('title','summary','status'):
+            require(bool(t.get(key)), f"Portfolio {t.get('id')}: missing {key}")
+        if t['id'] == 'zoom':
+            continue
+        for key in ('problem','scenes','solution','team','evolution','data','success','robot','bounds','sources'):
+            require(bool(t.get(key)), f"Portfolio {t['id']}: missing {key}")
+        for source in t.get('sources',[]):
+            require(source.get('id') in paper_ids or urlsplit(source.get('url','')).scheme == 'https', f"Portfolio {t['id']}: invalid source")
+            require(bool(source.get('reason')), f"Portfolio {t['id']}: source needs relevance and limits")
+
+
 def main() -> int:
     check_data()
     check_pages()
     check_javascript()
     check_report()
+    check_portfolio()
     if ERRORS:
         print(f"FAIL: {len(ERRORS)} issue(s)", file=sys.stderr)
         for error in ERRORS:

@@ -6,3 +6,8 @@
 .r-cover h1{text-wrap:balance}.r-paper[hidden]{display:none}.r-table td p,.r-table th p{margin:0}.r-section .r-source-list p{margin-top:4px}
 
 @media print{@page{@bottom-left{content:"ISP STRATEGY REVIEW · 2026.11";font:8pt sans-serif;color:#526478}@bottom-right{content:counter(page) " / " counter(pages);font:8pt sans-serif;color:#526478}}}
+
+/* Management report: one recommendation, supporting detail on separate pages. */
+.m-lead{font-size:21px;line-height:1.85}.m-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 10px}.m-steps article{padding:22px 20px;background:#f1f5f8;border-top:4px solid #2c6387;position:relative}.m-steps article:not(:last-child):after{content:'→';position:absolute;right:-14px;top:40%;z-index:1;color:#2c6387;font-size:22px}.m-steps strong{display:block;font-size:18px;line-height:1.5;margin-bottom:12px}.m-steps p{font-size:16px;line-height:1.8;margin:0}.m-next{display:inline-block;margin:10px 16px 6px 0;padding:8px 0;border-bottom:1px solid #9ab3c6;text-decoration:none;font-weight:650;font-size:15px}.r-content>.r-section{margin-bottom:32px}.r-section>p{max-width:850px}.r-footer p{max-width:950px}
+@media(max-width:700px){.m-steps{grid-template-columns:1fr;gap:20px}.m-steps article:not(:last-child):after{content:'↓';top:auto;right:50%;bottom:-24px}.m-lead{font-size:19px}}
+@media print{.m-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.m-steps article{padding:12px;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}.m-steps strong{font-size:10pt}.m-steps p{font-size:9pt}.m-lead{font-size:13pt}.m-next{font-size:9pt}}

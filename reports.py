@@ -45,15 +45,15 @@ def note(text, warning=False):
 
 
 def nav(active):
-    entries = [('report', '판단 요약'), ('report-strategy', '추진 방향'), ('report-data', 'DB · 실행 조건'), ('report-evidence', '논문 상세 검증'), ('index', '기존 주제 색인')]
-    return '<nav class="r-nav" aria-label="보고서 메뉴"><div class="r-nav-inner">' + ''.join(f'<a href="{k}.html"' + (' aria-current="page"' if k == active else '') + f'>{v}</a>' for k, v in entries) + '<a href="report-full.html">통합 인쇄본</a><a href="isp-strategy-review.pdf" download>PDF 다운로드</a><button class="r-print" data-report-print>인쇄 · PDF 저장</button></div></nav>'
+    entries = [('report', '보고 요약'), ('report-proposal', '개발할 기능'), ('report-strategy', '발전 방향'), ('report-data', '개발 준비'), ('report-options', '대안 비교'), ('report-evidence', '연구 근거')]
+    return '<nav class="r-nav" aria-label="보고서 메뉴"><div class="r-nav-inner">' + ''.join(f'<a href="{k}.html"' + (' aria-current="page"' if k == active else '') + f'>{v}</a>' for k, v in entries) + '<a href="isp-strategy-review.pdf" download>보고용 PDF</a><button class="r-print" data-report-print>인쇄</button></div></nav>'
 
 
-def page(root, name, title, deck, sections, active=None, metadata='2026.11.29 · 공개 연구와 사용자 확인 조건 기반'):
+def page(root, name, title, deck, sections, active=None, metadata='2026.11.29 · 공개 연구·현재 개발 조건 검토'):
     outline = '<aside class="r-aside"><nav aria-label="이 페이지 목차"><strong>이 페이지에서</strong>' + ''.join(f'<a href="#{E(i)}">{E(t)}</a>' for i, t, _ in sections) + '</nav></aside>'
     body = ''.join(section(i, t, b) for i, t, b in sections)
     display_title = title.removeprefix('Exynos Visual Solution: ')
-    html = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Exynos Visual Solution 기술 전략 검토: 원문 논문, 제품 가설, 실측 DB, 구현 조건과 의사결정 게이트."><meta name="color-scheme" content="light"><title>{E(title)} · ISP Strategy Review</title><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/report.css"><script src="assets/report.js" defer></script></head><body class="report"><a class="r-skip" href="#main">본문으로 이동</a><header class="r-top"><div class="r-top-inner"><a class="r-brand" href="report.html">ISP STRATEGY REVIEW</a><div class="r-edition">기술 전략 검토 보고서 · 2026년 11월</div></div></header>{nav(active or name)}<main class="r-main" id="main" tabindex="-1"><header class="r-cover"><p class="r-kicker">Exynos Visual Solution · Research &amp; Decision</p><h1>{E(display_title)}</h1><p class="r-deck">{E(deck)}</p><div class="r-metadata"><span>{E(metadata)}</span><span>제품·투자 승인 전 검토본</span><span>기업 공식 로드맵 아님</span></div></header><div class="r-layout"><div class="r-content">{body}</div>{outline}</div></main><footer class="r-footer"><p>공개 논문과 공식 자료의 결과, 사용자 확인 조건, 본 보고서의 개발 제안을 구분합니다. 실제 Exynos 성능·사업 소유권·양산 일정은 내부 검증이 필요합니다.</p><a href="report-evidence.html">근거와 검증 범위</a><a href="report.html#review">검토 이력</a><a href="index.html">기존 10개 주제 색인</a></footer></body></html>'''
+    html = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Exynos Visual Solution 기술 전략 검토: 원문 논문, 제품 가설, 실측 DB, 구현 조건과 의사결정 게이트."><meta name="color-scheme" content="light"><title>{E(title)} · ISP Strategy Review</title><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/report.css"><script src="assets/report.js" defer></script></head><body class="report"><a class="r-skip" href="#main">본문으로 이동</a><header class="r-top"><div class="r-top-inner"><a class="r-brand" href="report.html">ISP STRATEGY REVIEW</a><div class="r-edition">개발 방향 제안 · 2026년 11월</div></div></header>{nav(active or name)}<main class="r-main" id="main" tabindex="-1"><header class="r-cover"><p class="r-kicker">Exynos Visual Solution · 신규 개발 제안</p><h1>{E(display_title)}</h1><p class="r-deck">{E(deck)}</p><div class="r-metadata"><span>{E(metadata)}</span><span>제품·투자 승인 전 검토본</span><span>기업 공식 로드맵 아님</span></div></header><div class="r-layout"><div class="r-content">{body}</div>{outline}</div></main><footer class="r-footer"><p>공개 논문과 공식 자료의 결과, 사용자 확인 조건, 본 보고서의 개발 제안을 구분합니다. Exynos에서의 실제 성능·담당 범위·양산 일정은 내부 검증이 필요합니다.</p><a href="report-evidence.html">근거와 검증 범위</a><a href="report-review.html#review">검토 이력</a><a href="report-full.html">근거 포함 전체 자료</a><a href="report-brief.html">보고용 인쇄본</a><a href="library.html">이전 연구 자료</a></footer></body></html>'''
     (root / (name + '.html')).write_text(html)
 
 
@@ -137,46 +137,13 @@ def render_paper(root, p):
 def render_reports(root):
     editorial = read(root, 'report_editorial.json', {})
     papers = read(root, 'report_papers.json', [])
-    if isinstance(papers, dict):
-        papers = papers.get('papers', [])
-    tracks = editorial.get('tracks', [])
-    title = editorial.get('title', '영상 복원 역량의 다음 투자 방향')
-    deck = editorial.get('thesis', '모바일 영상 화질을 첫 성과로 삼고, 관측 융합과 카메라 보정 자산을 다음 제품으로 연결한다.')
-    summaries = editorial.get('summary', [])
-    verdict = editorial.get('verdict', '개별 기능의 나열보다 제품 출력·재사용 자산·중단 조건이 분명한 소수의 경로를 선택한다.')
-    cards = '<div class="r-grid">' + ''.join(card(t['title'], t.get('entry', t.get('problem', '')), t.get('status', '조건부 후보'), 'report-strategy.html#track-' + E(t.get('id', str(i)))) for i, t in enumerate(tracks)) + '</div>'
-    conditions = table(['확인된 조건', '의사결정에 미치는 영향'], [
-        ['RAW·중간·최종 출력에 새로 연결 가능', 'BYRP 이후 축소 영상은 현재 서비스 경로이며 신규 솔루션의 입력 제약이 아니다.'],
-        ['RAW→최종 출력 약 7프레임', '기존 파이프라인 지연과 신규 버퍼·계산·결과 재정렬 지연을 분리한다. 미래 프레임은 필요한 관측 대기시간을 따로 갖는다.'],
-        ['VPS = NPE + CASIP, 1 core / 별도 NPU 4 cores', '사용 가능 코어 수가 처리량·지속 전력·메모리 대역폭을 보장하지 않는다.'],
-        ['EIS 타 팀 / DVNR 우리 팀', 'EIS는 제외한다. DVNR 저조도 움직임 추정의 통상 개선은 제외하되 새 픽셀 출력과 관측 활용으로 이어지는 후속은 허용한다.'],
-        ['3AA 소비 로직·기존 인터페이스 유지', '새 영상 출력 경로는 가능하다. 새 내부 신뢰도 지도를 만들었다는 이유로 기존 소비자가 사용할 수 있다고 가정하지 않는다.'],
-        ['실측 RAW 제한적 / 동기 수집 가능', '대형 실측 GT 대신 합성·보정·독립 실영상 평가를 구분한다. 동기 촬영은 동일 시점·동일 광학의 GT를 보장하지 않는다.'],
-        ['첫 사용 모드·화질 우선순위 미정', '이 보고서는 후보 간 조건부 판단이다. 임의의 4K60·무지연·전력 수치를 제품 요구사항으로 만들지 않는다.'],
-    ], '사용자 확인 사항 · 2026.11.29')
-    decisions = editorial.get('decisions', [])
-    decision_table = table(['기존 주제', '판정', '판단 근거·진입 조건'], [[x.get('topic', x.get('id', '')), x.get('decision', ''), x.get('rationale', '') + (' ' + x['gate'] if isinstance(x.get('gate'), str) else '')] for x in decisions]) if decisions else ''
-    if editorial.get('new_candidates'):
-        decision_table += '<h3>추가 비교 후보</h3>' + table(['후보','투자축 내 위치','추가한 이유와 진입 조건'],[[x.get('topic',''),x.get('placement',''),x.get('reason','') + '\n\n' + x.get('gate','')] for x in editorial['new_candidates']])
-    reviews = editorial.get('review_status', [
-        {'model': 'Codex · 독립 기술 검토', 'status': '원문 검증 및 전략 재검토', 'scope': '사용자 조건, 기술 전이, 논문 실험 조건·한계'},
-        {'model': 'Gemini', 'status': '독립 검토 결과 별도 기록', 'scope': '제공된 논문·주제 구성의 논리적 취약점'},
-        {'model': 'Claude Code · Opus 5.5', 'status': '잔여 사용량 29% 확인 후 중단', 'scope': '실행은 확인했으나 완성된 검토문 없음. 합의 근거로 사용하지 않음.'},
-    ])
-    review = table(['검토 경로', '상태', '범위와 한계'], [[r.get('model', ''), r.get('status', ''), r.get('scope', '')] for r in reviews]) + note('모델 간 동의는 연구 근거를 대체하지 않는다. 최종 판단은 원문 실험 조건, 실제 팀 제약, 반증 가능한 제품 가설에 근거한다.')
-    if editorial.get('cross_review'):
-        review += '<h3>교차 검토에서 채택하지 않은 주장</h3>' + table(['검토 중 제기된 주장', '처분', '판단 근거'], [[x.get('issue',''),x.get('decision',''),x.get('reason','')] for x in editorial['cross_review']])
-    sections = [('decision', '핵심 판단', note(verdict) + prose(summaries) + cards)]
-    if editorial.get('investment_logic'):
-        sections.append(('investment', '추진 타당성과 투자의 단위', table(['의사결정 질문','현재 제안'], [[x.get('question',''),x.get('answer','')] for x in editorial['investment_logic']])))
-    sections += [('context', '의사결정의 출발 조건', conditions), ('disposition', '10개 연구 주제의 재분류', prose('10개는 탐색 주제의 색인이다. 아래 판정은 모두를 동시에 개발하자는 로드맵이 아니다.') + decision_table), ('questions', '승인 전에 닫아야 할 질문', prose(editorial.get('open_questions', []))), ('review', '검토 방법과 이력', review)]
-    page(root, 'report', title, deck, sections)
-    render_strategy(root, editorial)
     render_data(root)
+    (root / 'report-engineering.html').write_text((root / 'report-data.html').read_text())
     render_evidence(root, papers, editorial)
     for p in papers:
         render_paper(root, p)
-    render_print_report(root, papers)
+    from management import render_management
+    render_management(root, editorial, papers)
 
 
 def chart(c, paper):
@@ -193,56 +160,6 @@ def chart(c, paper):
         svg += f'<text x="0" y="{y+21}" font-size="14" fill="#4a5f71">{E(label)}</text><rect x="185" y="{y}" width="{width:.2f}" height="30" fill="{["#9cb4c6","#2b6e9c","#426d62"][i%3]}"/><text x="{195+width:.2f}" y="{y+21}" font-size="14" font-weight="700" fill="#132536">{value:g}</text>'
     svg += f'<text x="185" y="{h-4}" font-size="13" fill="#526478">0 기준 · {E(c.get("metric",""))}</text></svg>'
     return '<figure class="r-source-figure"><div class="r-chart-wrap">' + svg + '</div><figcaption><b>원문 수치 재도식화</b> · ' + E(c.get('source_locator', '')) + ' · <a href="' + E(paper['url']) + '" target="_blank" rel="noopener noreferrer">원문</a><br>' + E(c.get('note', '')) + '</figcaption></figure>'
-
-
-def render_print_report(root, papers):
-    parts = [('report', '01 · 의사결정 요약'), ('report-strategy', '02 · 추진 방향'), ('report-data', 'DB와 실행 조건'), ('report-evidence', '연구 근거 색인')]
-    parts += [('paper-' + paper_id(p), p['title']) for p in papers]
-    sections = []
-    for slug, label in parts:
-        html = (root / (slug + '.html')).read_text()
-        match = re.search(r'<div class="r-content">(.*)</div><aside class="r-aside">', html, re.S)
-        if not match:
-            continue
-        body = match.group(1)
-        body = re.sub(r'id="([^"]+)"', lambda m: 'id="' + slug + '-' + m[1] + '"', body)
-        body = re.sub(r'href="#([^"]+)"', lambda m: 'href="#' + slug + '-' + m[1] + '"', body)
-        body = body.replace('id="report-evidence-paper-query"', 'id="paper-query"').replace('for="paper-query"', 'for="paper-query"')
-        sections.append(('full-' + slug, label, body))
-    page(root, 'report-full', 'Exynos Visual Solution · 통합 검토 보고서', '판단 요약, 추진 경로, 데이터·HW 조건과 논문별 상세 근거를 한 문서로 인쇄하거나 PDF로 저장할 수 있습니다.', sections, 'report')
-
-
-def render_strategy(root, editorial):
-    sections = []
-    papers = read(root, 'report_papers.json', [])
-    if isinstance(papers, dict):
-        papers = papers.get('papers', [])
-    lookup = {p['id']: p for p in papers}
-    visuals = read(root, 'report_visuals.json', {}).get('assets', [])
-    for i, t in enumerate(editorial.get('tracks', [])):
-        body = '<span class="r-label conditional">' + E(t.get('status', '조건부 추진 후보')) + '</span>'
-        body += '<h3>첫 제품이 해결해야 할 장면</h3>' + prose(t.get('problem', '')) + prose(t.get('entry', ''))
-        body += '<h3>개발 후 남겨야 할 기술 자산</h3>' + prose(t.get('assets', []))
-        body += flow(t.get('evolution', []))
-        target = {'a': 'zoomgs', 'b': 'deeplens'}.get(t.get('id'), '')
-        if target:
-            for visual in visuals:
-                if str(visual.get('id','')).startswith(target):
-                    body += '<h3>관련 연구의 실제 처리 구조</h3>' + figure({'title':visual.get('caption',''), 'figure':visual})
-        if t.get('rationale'):
-            body += '<h3>이 순서가 성립하는 근거</h3>' + prose(t['rationale'])
-        body += '<h3>로봇으로 옮길 수 있는 것</h3>' + prose(t.get('robot', ''))
-        body += note(t.get('stop', '동일 자원·기준선 대비 이득이 없거나 타 팀 소유 출력과 중복되면 중단한다.'), True)
-        if t.get('sources'):
-            body += source_list(t['sources'])
-        linked = [lookup[x] for x in t.get('source_ids', []) if x in lookup]
-        if linked:
-            body += '<h3>이 경로의 논문 근거</h3><ul class="r-source-list">' + ''.join('<li><a href="paper-' + paper_id(p) + '.html">' + E(p['title']) + '</a><p>' + E(p.get('venue', '')) + ' · ' + E(p.get('year', '')) + ' · 입력·학습·평가·HW·한계 상세 검토</p></li>' for p in linked) + '</ul>'
-        sections.append(('track-' + t.get('id', str(i)), t['title'], body))
-    gates = editorial.get('gates', [])
-    gate_table = table(['검토 단계', '진입·통과 조건', '중단·축소 조건'], [[x.get('title', ''), x.get('pass', ''), x.get('stop', '')] for x in gates])
-    sections += [('gates', '5년을 연도표 대신 게이트로 관리한다', prose('하나의 솔루션을 HW에 구현하는 데 통상 2~3년이 걸린다. 후속 연구는 병행할 수 있지만, 첫 제품이 남긴 자산을 실제로 재사용한다는 증거가 있어야 다음 제품 사이클로 넘어간다.') + gate_table), ('corrections', '기존 발전 경로에서 바뀐 판단', table(['기존 주장·인상', '수정한 판단', '왜 중요한가'], [[x.get('claim', ''), x.get('correction', ''), x.get('impact', '')] for x in editorial.get('corrections', [])]))]
-    page(root, 'report-strategy', '무엇을 먼저 내재화하고, 어디로 확장할 것인가', '각 경로의 첫 영상, 축적할 자산, 추가 연구, 로봇 전이와 기각 조건을 한 묶음으로 판단합니다.', sections)
 
 
 def render_data(root):

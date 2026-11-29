@@ -24,7 +24,7 @@ TOPICS = {
 EXPECTED_PAGES = {name + ".html" for name in TOPICS} | {
     "index.html", "paths.html", "path-a.html", "path-b.html", "path-c.html",
     "compare.html", "sources.html",
-    "report.html", "report-strategy.html", "report-data.html", "report-evidence.html", "report-full.html",
+    "library.html", "report-proposal.html", "report-options.html", "report-engineering.html", "report-review.html", "report-brief.html", "report.html", "report-strategy.html", "report-data.html", "report-evidence.html", "report-full.html",
 }
 REPORT_PAPERS_PATH = ROOT / "data/report_papers.json"
 if REPORT_PAPERS_PATH.exists():
